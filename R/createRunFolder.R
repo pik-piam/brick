@@ -24,6 +24,7 @@ createRunFolder <- function(path,
   newPaths <- unique(path[!dir.exists(path) | overwrite])
   missingPaths <- setdiff(path, newPaths)
   dir.create(newPaths, recursive = recursive)
+  Sys.chmod(newPaths, mode = "0755")
 
   # warnings for paths that could not be created
   if (showWarnings && length(missingPaths > 0)) {
@@ -33,24 +34,17 @@ createRunFolder <- function(path,
   }
 
 
+  ## configs ====
 
-
-  ## config ====
-
-  configFile <- attr(config, "file", exact = TRUE)
   configFolder <- file.path(newPaths, "config")
-  if (!dir.exists(configFolder)) {
-    dir.create(configFolder)
-  }
-  if (file.exists(configFile)) {
-    file.copy(configFile, configFolder, overwrite = overwrite)
-  }
-  write_yaml(config, file.path(configFolder, "config_COMPILED.yaml"))
+  saveConfig(config, configFolder, overwrite = overwrite)
+  writeNextConfigs(attr(config, "nextConfigs", exact = TRUE),
+                   file.path(configFolder, "nextRuns"))
 
 
   ## reporting template ====
 
   brickSets <- readBrickSets(config[["reportingTemplate"]])
-  write_yaml(brickSets, file.path(configFolder, "brickSets_COMPILED.yaml"))
+  write_yaml(brickSets, file.path(configFolder, BRICKSETS_COMPILED))
 
 }
