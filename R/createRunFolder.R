@@ -24,6 +24,7 @@ createRunFolder <- function(path,
   newPaths <- unique(path[!dir.exists(path) | overwrite])
   missingPaths <- setdiff(path, newPaths)
   dir.create(newPaths, recursive = recursive)
+  Sys.chmod(newPaths, mode = "0755")
 
   # warnings for paths that could not be created
   if (showWarnings && length(missingPaths > 0)) {
