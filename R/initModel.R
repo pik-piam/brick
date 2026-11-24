@@ -12,7 +12,6 @@
 #' @param configFolder character, directory to search for configs. If NULL, the
 #'   BRICK-internal config folder is used.
 #' @param outputFolder directory of output folder
-#' @param references named character vector of matching references
 #' @param restart logical or character vector of elements to be restarted.
 #'   If FALSE (default), then no restart is initiated.
 #'   If TRUE, then the run in the given path or the latest run is restarted with default settings.
@@ -45,7 +44,6 @@ initModel <- function(config = NULL,
                       path = NULL,
                       configFolder = NULL,
                       outputFolder = "output",
-                      references = NULL,
                       restart = FALSE,
                       runReporting = TRUE,
                       sendToSlurm = NULL,
@@ -79,7 +77,6 @@ initModel <- function(config = NULL,
           initModel(path = .path,
                     configFolder = configFolder,
                     outputFolder = outputFolder,
-                    references = references,
                     restart = .restart,
                     runReporting = runReporting,
                     sendToSlurm = sendToSlurm,
@@ -104,7 +101,6 @@ initModel <- function(config = NULL,
                     path = path,
                     configFolder = configFolder,
                     outputFolder = outputFolder,
-                    references = references,
                     runReporting = runReporting,
                     sendToSlurm = sendToSlurm,
                     slurmQOS = slurmQOS,
@@ -244,10 +240,6 @@ initModel <- function(config = NULL,
     copyHistoryGdx(path, outputFolder, cfg)
   }
 
-  # In matching run: Save references to csv
-  if (cfg[["switches"]][["RUNTYPE"]] == "matching") {
-    write.csv2(data.frame(references), file.path(path, "references.csv"))
-  }
 
 
 
