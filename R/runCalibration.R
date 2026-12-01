@@ -330,6 +330,11 @@ runCalibrationLogit <- function(path,
       rbind(diagnostics[[nm]], mutate(diagObj[[nm]], iteration = i))
     })
 
+    diagnosticsAll <- c(diagnostics, diagnosticsDetail)
+    lapply(names(diagnosticsAll), function(nm) {
+      write.csv(diagnosticsAll[[nm]], file = file.path(path, paste0(nm, ".csv")), row.names = FALSE)
+    })
+
     if (isFALSE(all(gamsSuccess$success))) {
       message("Gams failed for at least one subset in calibration iteration", i, ", aborting. ",
               "For details, refer to the model and solver summaries. ",
