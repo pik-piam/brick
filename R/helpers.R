@@ -226,3 +226,21 @@
   }
   as.numeric(as.character(x))
 }
+
+
+
+#' Write all data in a list of data frames to separate files
+#'
+#' @param lst named list of data frames
+#' @param path character, path to save the files to
+#'
+.writeDataList <- function(lst, path = ".") {
+  if (is.null(names(lst))) {
+    return(invisible(lst))
+  }
+
+  lapply(names(lst), function(nm) {
+    write.csv(lst[[nm]], file = file.path(path, paste0(nm, ".csv")), row.names = FALSE)
+  })
+  return(invisible(lst))
+}

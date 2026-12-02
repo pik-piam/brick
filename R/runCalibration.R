@@ -330,6 +330,8 @@ runCalibrationLogit <- function(path,
       rbind(diagnostics[[nm]], mutate(diagObj[[nm]], iteration = i))
     })
 
+    .writeDataList(c(diagnostics, diagnosticsDetail), path)
+
     if (isFALSE(all(gamsSuccess$success))) {
       message("Gams failed for at least one subset in calibration iteration", i, ", aborting. ",
               "For details, refer to the model and solver summaries. ",
@@ -360,11 +362,6 @@ runCalibrationLogit <- function(path,
   lapply(variables, function(var) {
     .writeCostIntang(file.path(path, fileNames[[var]]), optimVar[[var]], xinit[[var]], dims[[var]],
                      tcalib, flow = var, vinExists = vinExists, vinCalib = vinCalib)
-  })
-
-  diagnosticsAll <- c(diagnostics, diagnosticsDetail)
-  lapply(names(diagnosticsAll), function(nm) {
-    write.csv(diagnosticsAll[[nm]], file = file.path(path, paste0(nm, ".csv")), row.names = FALSE)
   })
 
 }
@@ -638,6 +635,8 @@ runCalibrationOptim <- function(path,
       rbind(diagnostics[[nm]], mutate(diagObj[[nm]], iteration = i))
     })
 
+    .writeDataList(c(diagnostics, diagnosticsDetail, list(outerObjectiveIterComp = outerObjectiveIterComp)), path)
+
     if (isFALSE(all(gamsSuccess$success))) {
       message("Gams failed for at least one subset in calibration iteration", i, ", aborting. ",
               "For details, refer to the model and solver summaries. ",
@@ -669,11 +668,6 @@ runCalibrationOptim <- function(path,
   )
   lapply(variables, function(var) {
     .writeCostIntang(file.path(path, fileNames[[var]]), optimVar[[var]], xinit[[var]], dims[[var]], tcalib)
-  })
-
-  diagnosticsAll <- c(diagnostics, diagnosticsDetail, list(outerObjectiveIterComp = outerObjectiveIterComp))
-  lapply(names(diagnosticsAll), function(nm) {
-    write.csv(diagnosticsAll[[nm]], file = file.path(path, paste0(nm, ".csv")), row.names = FALSE)
   })
 
 }
